@@ -8,6 +8,8 @@ import LiveGame from '../../../components/LiveGame';
 import { TeamLogo, gameDate } from '../../../components/Cards';
 import { apiFetch, getAnyGameBySlug, getPublicOfficials, CREW_ROLE_LABEL, slugify, adrianoReviews, gamePublicStatus, championsFallback } from '../../../lib/site';
 
+import { boxscoreMinutes } from '../../../lib/boxscore-minutes.mjs';
+
 const fmt = (n) => Number(n || 0);
 const sameName = (a,b) => slugify(a || '') === slugify(b || '');
 
@@ -97,7 +99,7 @@ function boxTable({ side, game, data, isMaster, seasonYear, bestPlayerName, live
               return (
                 <tr className={`${isMvp?'boxscore-mvp-row':''}${live && row.onCourt?' box-on-court':''}`} key={`${side}-${index}-${name}`}>
                   <td><Link href={href}>{live && row.onCourt ? <i className="box-court-dot" title="Em quadra" /> : null}<span className="boxscore-player-name">{name}</span>{row.jerseyNumber || row.number ? <small>#{row.jerseyNumber || row.number}</small>:null}{isMvp?<b className="boxscore-mvp-badge">MVP</b>:null}</Link></td>
-                  <td>{row.minutes || '—'}</td><td><b>{fmt(row.points)}</b></td><td>{shoot(row.fgMade,row.fgAttempted)}</td><td>{shoot(row.threeMade,row.threeAttempted)}</td><td>{shoot(row.ftMade,row.ftAttempted)}</td>
+                  <td>{boxscoreMinutes(row)}</td><td><b>{fmt(row.points)}</b></td><td>{shoot(row.fgMade,row.fgAttempted)}</td><td>{shoot(row.threeMade,row.threeAttempted)}</td><td>{shoot(row.ftMade,row.ftAttempted)}</td>
                   <td>{fmt(row.rebounds)}</td><td>{fmt(row.assists)}</td><td>{fmt(row.steals)}</td><td>{fmt(row.blocks)}</td><td>{fmt(row.turnovers)}</td><td>{fmt(row.foulsCommitted)}</td><td>{fmt(row.efficiency)}</td>
                 </tr>
               );
